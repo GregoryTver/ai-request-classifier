@@ -1,0 +1,20 @@
+# Запуск:  docker compose up -d --build   → сервис на http://localhost:8103
+# Остановка: docker compose down
+# В контейнере демо-режим (MODEL_MODE=demo): классификатор отвечает без ключа API.
+# Для настоящей классификации через ProxyAPI раскомментируйте env_file и положите
+# рядом файл .env с MODEL_API_KEY.
+services:
+  web:
+    build: .
+    container_name: ai-request-classifier
+    ports:
+      - "8103:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    # env_file:
+    #   - .env

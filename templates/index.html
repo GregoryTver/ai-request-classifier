@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявки студии «Линия»</title>
+  <meta name="description" content="Форма заявки и список сохранённых обращений учебной студии «Линия».">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Линия — учебная студия, к форме заявки">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <path d="M5 10.5h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 16h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 21.5h22" stroke="#ef8a66" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Линия</span>
+          <span class="brand-note">учебная студия</span>
+        </span>
+      </a>
+      <p class="site-tagline">Лендинги и небольшие сайты для малого бизнеса</p>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Заявки студии</p>
+        <h1 id="page-title">Расскажите, что нужно сделать</h1>
+        <p class="lead">Новая работа, вопрос по текущему заказу или что-то другое — оставьте заявку: она сразу сохранится, а категорию и короткое описание подберёт модель DeepSeek.</p>
+      </section>
+
+      $notice
+
+      <div class="workspace">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <div class="panel-heading">
+            <h2 id="form-title">Новая заявка</h2>
+            <p class="panel-subtitle">Два поля — и заявка у нас.</p>
+          </div>
+
+          <form class="appeal-form" method="post" action="/requests" novalidate>
+            $form_alert
+
+            <div class="field$subject_field_class">
+              <div class="label-row">
+                <label for="subject">Тема</label>
+                <span class="hint" id="subject-hint">до 80 символов</span>
+              </div>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                maxlength="80"
+                required
+                value="$subject_value"
+                placeholder="Например, лендинг для кофейни"
+                autocomplete="off"
+                aria-describedby="subject-hint subject-error"$subject_invalid
+              >
+              <p class="field-error" id="subject-error" role="alert"$subject_error_hidden>$subject_error</p>
+            </div>
+
+            <div class="field$body_field_class">
+              <div class="label-row">
+                <label for="body">Текст заявки</label>
+                <span class="hint" id="body-hint">до 2000 символов</span>
+              </div>
+              <textarea
+                id="body"
+                name="body"
+                rows="7"
+                maxlength="2000"
+                required
+                placeholder="Опишите задачу: какой сайт нужен, что изменить или какой у вас вопрос."
+                aria-describedby="body-hint body-error"$body_invalid
+              >$body_value</textarea>
+              <p class="field-error" id="body-error" role="alert"$body_error_hidden>$body_error</p>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span>Отправить заявку</span>
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+                <path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <p class="form-footnote">Поля обязательны. Заявка сначала сохранится в базе, затем уйдёт в модель для классификации (не больше пяти обращений в день).</p>
+          </form>
+        </section>
+
+        <section class="panel list-panel" id="requests" aria-labelledby="list-title">
+          <div class="list-heading">
+            <div>
+              <h2 id="list-title">Сохранённые заявки</h2>
+              <p class="panel-subtitle">Новые заявки — сверху. Категория, описание и признак ручной проверки появляются автоматически.</p>
+            </div>
+            <div class="list-heading-actions">
+              <a class="text-link" href="/appeals">Простой список →</a>
+              <span class="list-count">$count_text</span>
+            </div>
+          </div>
+          $requests_html
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Студия «Линия»</span>
+      <span class="footer-separator" aria-hidden="true"></span>
+      <span>Заявки хранятся локально</span>
+    </footer>
+  </div>
+</body>
+</html>
