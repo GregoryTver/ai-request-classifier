@@ -18,7 +18,7 @@ ProxyAPI, модель DeepSeek). Сервер написан на Python, да�
 
 ![Шаг 4. Вторая заявка — правка по готовому сайту](screenshots/04-second-request.png)
 
-![Шаг 5. Оператор: обе заявки в списке с категориями](screenshots/05-operator-view.png)
+![Шаг 5. Оператор: обе заявки в списке](screenshots/05-operator-view.png)
 
 ![Валидация: пустая заявка не принимается](screenshots/06-validation.png)
 
